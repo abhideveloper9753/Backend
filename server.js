@@ -93,6 +93,7 @@ const { json } = require("express");
 const express = require('express');
 const app = express();
 const db = require('./db');
+require('dotenv').config();
 const bodyParser = require('body-parser');
 app.use(bodyParser.json());
 const Person = require('./models/person');
@@ -111,22 +112,20 @@ app.get('/Pizza', function (req, res) {
     }
     res.send('Hello Pizza from Express!, \n' + JSON.stringify(customizeed_Pizza));
 });
-
-const menuRoutes = require('./routes/menuroutes');
-app.use('/menu', menuRoutes);
-
-
-
 const personRoutes = require('./routes/personroutes');
+const menuRoutes = require('./routes/menuroutes');
 app.use('/person', personRoutes);
+app.use('/menu', menuRoutes);
 
 
 app.get('/Momos', function (req, res) {
     res.send('Hello Momos from Express!');
 });
-app.listen(3000, function () {
-    console.log('Server is running on port 3000');
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, function () {
+    console.log(`Server is running on port ${PORT}`);
 });
+
 
 
 
